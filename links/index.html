@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Abrir no app</title>
+  <style>
+    :root {
+      --bg: #16121f;
+      --surface: #221b30;
+      --text: #f4f1fa;
+      --muted: #b3a9c7;
+      --primary: #8b5cf6;
+      --primary-dark: #6d28d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
+      gap: 18px;
+    }
+    .badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 12px 30px rgba(109, 40, 217, 0.4);
+    }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+    p { font-size: 15px; color: var(--muted); line-height: 1.5; max-width: 360px; }
+    .btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+    .btn:active { opacity: 0.85; }
+    .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge" id="badge">🃏</div>
+    <h1 id="title">Abrindo no app…</h1>
+    <p id="desc">Se o app não abrir automaticamente, toque no botão abaixo.</p>
+    <a class="btn" id="openBtn" href="#">Abrir no app</a>
+    <p class="hint" id="installHint">Não tem o app instalado? Peça o link de download ao responsável pela sua comunidade.</p>
+  </div>
+
+  <script>
+    (function () {
+      var ALLOWED = ['quiz', 'flashcard'];
+
+      function param(name) {
+        var m = new RegExp('[?&]' + name + '=([^&]+)').exec(window.location.search);
+        return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+      }
+
+      var game = (param('game') || '').toLowerCase();
+      var subjectId = param('subjectId');
+
+      var title = document.getElementById('title');
+      var desc = document.getElementById('desc');
+      var openBtn = document.getElementById('openBtn');
+      var installHint = document.getElementById('installHint');
+
+      // Invalid link — nothing to open.
+      if (ALLOWED.indexOf(game) === -1 || !subjectId) {
+        document.getElementById('badge').textContent = '⚠️';
+        title.textContent = 'Link inválido';
+        desc.textContent = 'Este link de compartilhamento está incompleto ou incorreto.';
+        openBtn.classList.add('hidden');
+        installHint.classList.add('hidden');
+        return;
+      }
+
+      var deepLink = 'mironga://' + game + '?subjectId=' + encodeURIComponent(subjectId);
+      openBtn.setAttribute('href', deepLink);
+
+      var label = game === 'flashcard' ? 'Flashcards' : 'Quiz';
+      title.textContent = 'Abrindo ' + label + '…';
+
+      // Try to open the app immediately. If it isn't installed, the page just
+      // stays put and the user can tap the button / read the install hint.
+      function tryOpen() {
+        window.location.href = deepLink;
+      }
+
+      // Slight delay lets the page paint before the scheme prompt appears.
+      setTimeout(tryOpen, 350);
+
+      openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        tryOpen();
+      });
+    })();
+  </script>
+</body>
+</html>
