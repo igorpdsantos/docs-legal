@@ -16,3 +16,11 @@ title: Docs Legal
 - [Privacy Policy](Mironga/toca/privacy-policy.html)
 - [Terms of Use](Mironga/toca/terms-of-use.html)
 - [Account Deletion](Mironga/toca/account-deletion.html)
+
+### Lar Nice
+
+- [Índice](Mironga/lar-nice/index.html)
+- [Play Store content](Mironga/lar-nice/play-store-content.html)
+- [Privacy Policy](Mironga/lar-nice/privacy-policy.html)
+- [Terms of Use](Mironga/lar-nice/terms-of-use.html)
+- [Account Deletion](Mironga/lar-nice/account-deletion.html)

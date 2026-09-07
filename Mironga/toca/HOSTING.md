@@ -1,6 +1,6 @@
-# Hospedar Política de Privacidade e Termos — TOCA
+# Hospedar Política de Privacidade, Termos e Exclusão de Conta — TOCA
 
-A Play Store e App Store exigem **URL pública** para Política de Privacidade. Três opções, da mais simples à mais profissional:
+A Play Store e App Store exigem **URL pública** para Política de Privacidade. A Play Store também exige (desde 2024) URL pública de **Exclusão de Conta** descrevendo como o usuário apaga a conta sem precisar instalar o app. Três opções de hospedagem, da mais simples à mais profissional:
 
 ---
 
@@ -21,6 +21,7 @@ git init -b main
 ```bash
 cp /Users/igorpereiradossantos/Igor/Umbanda/Mironga/docs/legal/toca/privacy-policy.html .
 cp /Users/igorpereiradossantos/Igor/Umbanda/Mironga/docs/legal/toca/terms-of-use.html .
+cp /Users/igorpereiradossantos/Igor/Umbanda/Mironga/docs/legal/toca/account-deletion.html .
 ```
 
 ### 1.3) Criar index.html (opcional, redireciona pro principal)
@@ -38,6 +39,7 @@ cat > index.html <<'EOF'
   <ul>
     <li><a href="privacy-policy.html">Política de Privacidade</a></li>
     <li><a href="terms-of-use.html">Termos de Uso</a></li>
+    <li><a href="account-deletion.html">Excluir minha conta</a></li>
   </ul>
 </body>
 </html>
@@ -65,9 +67,12 @@ git push -u origin main
 ```
 https://[SEU_USUARIO].github.io/toca-legal/privacy-policy.html
 https://[SEU_USUARIO].github.io/toca-legal/terms-of-use.html
+https://[SEU_USUARIO].github.io/toca-legal/account-deletion.html
 ```
 
-Cole a URL da privacy policy no Play Console.
+Cole as URLs no Play Console:
+- Privacy policy → **Política de Privacidade** (também usada na App Store Connect)
+- Account deletion → **Exclusão de dados do usuário** (Play Console → Conteúdo do app → Segurança de dados → Exclusão de dados do usuário)
 
 ---
 
@@ -93,6 +98,7 @@ URL final:
 ```
 https://toca-legal.vercel.app/privacy-policy.html
 https://toca-legal.vercel.app/terms-of-use.html
+https://toca-legal.vercel.app/account-deletion.html
 ```
 
 Você pode também adicionar um domínio próprio (ex: `legal.toca.app`) em **Settings → Domains**.
@@ -110,6 +116,7 @@ Se você comprar um domínio (Registro.br, Namecheap, etc.):
    ```
    https://toca.app/privacy-policy.html
    https://toca.app/terms-of-use.html
+   https://toca.app/account-deletion.html
    ```
 
 Essa é a configuração ideal para produção, mas pode esperar até o app estar pronto pra ir pra produção pública (não precisa pra Internal Testing).

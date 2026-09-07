@@ -6,15 +6,109 @@ Acesso: Play Console → Lar Nice/TOCA → sidebar **Política e programas** →
 
 ---
 
+## 0. Detalhes principais (Store listing)
+
+Acesso: Play Console → TOCA → sidebar **Crescimento** → **Presença na loja** → **Página principal da Play Store**.
+
+### Nome do app
+
+```
+TOCA - Aymoré
+```
+
+> 30 caracteres máximo. O nome no celular (launcher) continua "TOCA" — esse é o nome só da listagem na Play Store.
+
+### Descrição breve (máx. 80 chars)
+
+```
+App da Tupã Óca do Cacique Aymoré: avisos, eventos, materiais e estudo.
+```
+
+(71 chars)
+
+### Descrição completa (máx. 4000 chars)
+
+```
+TOCA - Aymoré é a plataforma digital exclusiva da Tupã Óca do Cacique Aymoré (TOCA), criada para conectar e organizar a vida da comunidade espiritual em um só lugar.
+
+Aqui você acompanha tudo o que acontece no terreiro:
+
+📢 AVISOS
+Mural de comunicados com confirmação de leitura, comentários, curtidas e anexos. Receba notificações dos avisos importantes do terreiro.
+
+📅 EVENTOS
+Calendário completo das giras, rituais e encontros. Confirme presença (RSVP), veja local e horário, e acompanhe as tarefas atribuídas a você.
+
+📚 MATERIAIS
+Biblioteca digital com PDFs e links de estudo organizados em pastas. Conteúdo disponível offline pra estudar a qualquer momento.
+
+🎮 JOGOS DE APRENDIZADO
+Quiz e flashcards pra aprender e revisar o conteúdo das tradições do terreiro. Progresso individual e modo multiplayer pra giras de estudo em grupo.
+
+🔒 COMUNIDADE FECHADA
+O TOCA - Aymoré é exclusivo para os membros aprovados da Tupã Óca do Cacique Aymoré. Toda nova conta passa por aprovação da administração antes de acessar o conteúdo.
+
+🛡️ SEGURANÇA E PRIVACIDADE
+• Dados criptografados em trânsito (TLS)
+• Dados sensíveis (CPF/RG) criptografados em repouso (AES-256-GCM)
+• Login com email/senha, Google ou Apple
+• Total conformidade com a LGPD
+• Você controla suas notificações e pode excluir sua conta a qualquer momento
+
+📱 CARACTERÍSTICAS
+• Funciona offline: leia avisos e materiais sem internet
+• Notificações push pra não perder nada importante
+• Interface limpa, com modo claro e escuro
+• Em português brasileiro
+
+O TOCA é uma plataforma desenvolvida para terreiros, centros espíritas e comunidades religiosas. Esta versão é a casa digital da Tupã Óca do Cacique Aymoré.
+
+ATENÇÃO: este aplicativo é de uso restrito aos membros da Tupã Óca do Cacique Aymoré. Caso você não seja membro, o cadastro ficará aguardando aprovação da administração.
+
+Suporte: i.pereira.santos.is@gmail.com
+```
+
+### Assets gráficos
+
+| Asset | Tamanho | Status | Onde está |
+|---|---|---|---|
+| Ícone do app | 512×512 PNG | ✅ Pronto (usar o 1024×1024 — Play aceita) | `assets/icon.png` |
+| Gráfico em destaque (feature graphic) | 1024×500 PNG | ⚠️ Falta gerar | — |
+| Screenshots de celular | mín. 2, máx. 8 (1080×1920 recomendado) | ⚠️ Falta tirar | — |
+| Screenshots tablet 7" | opcional | — | — |
+| Screenshots tablet 10" | opcional | — | — |
+| Vídeo promocional YouTube | opcional | — | — |
+
+> **Como tirar screenshots:** rodar `MIRONGA_TENANT=toca npx expo start --dev-client` no celular Android, navegar pelas telas principais (dashboard, avisos, eventos, materiais, jogos) e tirar screenshot nativo (volume baixo + power). Recomendo no mínimo: 1 dashboard, 1 avisos, 1 evento, 1 jogos.
+
+### Categoria
+
+- **Categoria do app:** Estilo de vida
+- **Tags:** Comunidade religiosa, Espiritualidade, Gestão de organização
+
+### Contato
+
+- **Email:** i.pereira.santos.is@gmail.com
+- **Website (opcional):** mesma URL onde está hospedada a política
+- **Telefone (opcional):** deixar em branco
+
+---
+
 ## 1. Política de privacidade
 
 **URL pública obrigatória.**
 
-Após hospedar `docs/legal/toca/privacy-policy.html` (GitHub Pages, Vercel ou similar), cole a URL no campo "Política de privacidade". Exemplo:
+```
+https://igorpdsantos.github.io/docs-legal/Mironga/toca/privacy-policy.html
+```
+
+**Termos de Uso** (opcional no Play Console, recomendado):
 
 ```
-https://[seu-usuario].github.io/toca-legal/privacy-policy.html
+https://igorpdsantos.github.io/docs-legal/Mironga/toca/terms-of-use.html
 ```
+
+> Hospedados via GitHub Pages no repo `igorpdsantos/docs-legal`. Pra atualizar o conteúdo, editar os HTMLs em `docs/legal/toca/` deste projeto, copiar pro repo de hospedagem e fazer push.
 
 ---
 
@@ -26,24 +120,108 @@ https://[seu-usuario].github.io/toca-legal/privacy-policy.html
 
 Justificativa: o app exige login (email/senha, Google ou Apple Sign-In) e novos usuários ficam com `approvalStatus: pending` até aprovação de um administrador. Sem aprovação, não há acesso ao conteúdo.
 
-### Credenciais de teste a fornecer pro Google
+### Pré-requisito — Criar e pré-aprovar contas de revisão no Firestore
 
-Crie uma conta dedicada de revisão Google, **pré-aprovada no Firestore**, e forneça:
+**Antes de salvar essa seção no Play Console**, criar duas contas reais no app TOCA e pré-aprová-las no Firestore. Sem isso, o revisor da Google fica preso na tela "Aguardando aprovação" e a versão é rejeitada.
 
-| Campo | Valor sugerido |
+**Passos:**
+
+1. Abrir o app TOCA (build de produção) → tela de cadastro
+2. Criar **Conta 1 (membro)** com email `googleplay-review-member@mironga.app` (ou outro email que você controle)
+3. Criar **Conta 2 (admin)** com email `googleplay-review-admin@mironga.app`
+4. Para cada conta, no Firebase Console → projeto `mironga-14be8` → Firestore:
+   - `tenants/toca/users/{uid}/profile/main` → mudar `approvalStatus` de `pending` para `approved`
+   - `tenants/toca/users/{uid}/profile/main` → garantir que `lgpdConsentExplicit: true` (já é gravado automaticamente no registro com email)
+5. Atribuir role:
+   - **Conta 1 (membro):** `tenants/toca/accessControl/userRoles/items/{uid}` → criar doc com `roleId` apontando para o role default (`medium` ou "Membro")
+   - **Conta 2 (admin):** mesma estrutura, mas com `roleId` apontando para o role `administrador`. Alternativa: adicionar o email da Conta 2 em `tenants/toca/config/adminEmails`
+6. Anotar as senhas em gerenciador de senhas (cofre)
+
+### Instruções a colar no formulário do Play Console
+
+O Play Console aceita até 5 instruções. **Recomendo 2** (membro + admin) — cobrem 100% das funcionalidades do app sem deixar o revisor perdido em opções.
+
+---
+
+#### **Instrução 1 — Conta de membro aprovado** ⭐ obrigatória
+
+| Campo | Valor |
 |---|---|
-| Nome de usuário | `googleplay-review@mironga.app` (ou outro email que você crie) |
-| Senha | (gerar senha forte — guardar em gerenciador) |
-| Instruções de acesso | Abrir o app → tocar em "Já tenho conta" → digitar email e senha → entrar. A conta já está pré-aprovada para acesso direto sem fluxo de aprovação. |
+| **Nome** | `Conta de membro aprovado` |
+| **Nome de usuário** | `googleplay-review-member@mironga.app` |
+| **Senha** | (cole a senha forte que você gerou e anotou) |
 
-**Como pré-aprovar a conta no Firestore (precisa fazer antes de fornecer ao Google):**
+**Texto do campo "Instruções":**
 
-1. Criar a conta normalmente no app TOCA (registro com email/senha)
-2. Firebase Console → projeto `mironga-14be8` → Firestore → `tenants/toca/users/{uid}/profile/main`
-3. Editar campo `approvalStatus`: mudar de `pending` para `approved`
-4. Adicionar role do tipo `medium` ou `membro` em `tenants/toca/accessControl/userRoles/items/{uid}` (atribuir ao ID do role default)
+```
+Esta é a conta de teste de um membro comum do terreiro, com acesso aos módulos principais do app.
 
-Sem essa pré-aprovação, o revisor da Google fica preso na tela "Aguardando aprovação" e a versão é rejeitada.
+Passos para login:
+1) Abrir o app TOCA - Aymoré
+2) Na tela inicial, tocar em "Já tenho conta"
+3) Digitar o email e a senha fornecidos acima
+4) Tocar em "Entrar"
+
+A conta está pré-aprovada (approvalStatus = approved) e o perfil está completo, então o login leva direto pra Home sem passar pelo fluxo de aprovação ou de "Completar perfil".
+
+Funcionalidades acessíveis com essa conta:
+- Dashboard com avisos, eventos e tarefas
+- Mural de avisos (curtir, comentar, marcar como lido)
+- Calendário de eventos (RSVP, ver detalhes)
+- Biblioteca de materiais (PDFs, links)
+- Jogos de aprendizado (Quiz e Flashcards)
+- Perfil do usuário (editar dados, foto, configurar notificações)
+- Política de Privacidade e Termos de Uso acessíveis pelo perfil
+
+OBSERVAÇÕES IMPORTANTES:
+- O app é uma plataforma de comunidade religiosa fechada. Todo conteúdo é gerado pelos administradores do terreiro. Pra esta conta de teste, foi adicionado conteúdo de exemplo (avisos, eventos e materiais) para demonstração.
+- O app funciona offline para leitura de conteúdo já visualizado.
+- Notificações push exigem permissão do sistema operacional ao primeiro uso.
+```
+
+---
+
+#### **Instrução 2 — Conta administrador** ⭐ obrigatória
+
+| Campo | Valor |
+|---|---|
+| **Nome** | `Conta administrador (acesso total)` |
+| **Nome de usuário** | `googleplay-review-admin@mironga.app` |
+| **Senha** | (cole a senha forte que você gerou e anotou) |
+
+**Texto do campo "Instruções":**
+
+```
+Esta é a conta de teste de administrador, com acesso total ao app incluindo as áreas de gestão.
+
+Passos para login:
+1) Abrir o app TOCA - Aymoré
+2) Na tela inicial, tocar em "Já tenho conta"
+3) Digitar o email e a senha fornecidos acima
+4) Tocar em "Entrar"
+
+Funcionalidades administrativas adicionais acessíveis com essa conta (além de tudo da Conta 1):
+- Painel administrativo (acessível pelo menu lateral → "Administração")
+- Gestão de usuários (aprovar/recusar cadastros, atribuir roles)
+- Gestão de roles e permissões granulares por módulo
+- Configuração do tenant (nome, vocabulário, módulos habilitados)
+- Criação e edição de avisos, eventos, materiais
+- Configuração de mensalidades e gestão financeira
+- Visualização de extratos individuais de membros
+- "Run As User" — pode visualizar o app como se fosse outro usuário (para suporte)
+
+Acesso ao menu administrativo: deslizar da borda esquerda da tela ou tocar no ícone de menu (3 traços) no topo → escolher "Administração".
+```
+
+---
+
+#### **Instruções 3-5 (opcionais)** — só preencher se quiser orientar testes específicos
+
+Recomendo **NÃO** preencher essas instruções extras. Quanto mais campos, mais áreas o revisor pode explorar fora do escopo necessário, aumentando risco de falsos positivos. Se quiser usar:
+
+- **3 — Fluxo de cadastro novo (pendente de aprovação):** pode criar uma conta nova com email do revisor e mostrar que ela fica "Aguardando aprovação" como evidência do gating documentado
+- **4 — Exclusão de conta (LGPD):** orientar o revisor a testar o botão "Excluir minha conta" no perfil para validar o cumprimento da LGPD
+- **5 — Login social (Google/Apple):** orientar a testar Google Sign-In ou Apple Sign-In (Apple só disponível no iOS)
 
 ---
 
@@ -132,6 +310,24 @@ Marcar:
 
 ---
 
+## 8.1 Declaração de saúde (Health declaration)
+
+Acesso: Play Console → Conteúdo do app → **Declaração de saúde**.
+
+**Pergunta:** Seu app é um aplicativo de saúde ou bem-estar?
+
+**Resposta:** `Não`
+
+Justificativa: o TOCA - Aymoré é uma plataforma de gestão de comunidade religiosa/espiritual. Não oferece serviços médicos, não fornece diagnósticos, não rastreia indicadores de saúde, não conecta com profissionais de saúde, não tem conteúdo médico. Os módulos do app são: comunicação interna (avisos), eventos, materiais de estudo religioso, jogos de aprendizado de tradições religiosas, e gestão administrativa (mensalidades, estoque) — nada disso se enquadra na categoria "saúde".
+
+Se a Play Console pedir mais detalhes, marcar:
+- ☐ Não rastreia sintomas, condições ou tratamentos médicos
+- ☐ Não oferece consultas médicas ou telemedicina
+- ☐ Não oferece informações sobre medicamentos
+- ☐ Não rastreia exercícios físicos, sono ou nutrição
+
+---
+
 ## 9. Dados confidenciais e ações dispositivas
 
 **Pergunta:** Seu app acessa SMS, ligações, ou requer acesso a dados sensíveis do Android?
@@ -139,6 +335,43 @@ Marcar:
 **Resposta:** `Não`
 
 Justificativa: o app pede permissões padrão (notificações, câmera para foto de perfil, galeria para upload de imagens) — nenhuma das permissões `SMS_*`, `CALL_*` ou de dados confidenciais.
+
+---
+
+## 9.1 Declaração de permissões — Fotos e vídeos
+
+Acesso: Play Console → Conteúdo do app → **Permissões confidenciais e ações dispositivas** → seção **Fotos e vídeos**.
+
+**Pergunta:** Por que seu app precisa de acesso a fotos e vídeos do usuário?
+
+**Resposta a colar:**
+
+```
+O TOCA - Aymoré solicita acesso à galeria de fotos e à câmera apenas quando o usuário toca explicitamente em ações como "Selecionar foto", "Tirar foto" ou "Adicionar imagem". O acesso é usado para quatro finalidades, todas iniciadas pelo próprio usuário:
+
+1) Foto de perfil — usuário escolhe foto da galeria ou tira foto com a câmera para o próprio perfil.
+2) Anexos em avisos — administradores e membros com permissão podem anexar imagens ao publicar avisos no mural da comunidade.
+3) Imagens em materiais de estudo — administradores podem anexar imagens em itens da biblioteca de materiais.
+4) Fotos de produtos do estoque — administradores podem fotografar produtos do estoque interno para identificação.
+
+Nenhuma foto é acessada sem ação direta do usuário. As imagens são armazenadas no Firebase Storage do projeto, criptografadas em trânsito via HTTPS/TLS.
+```
+
+**Funcionalidade principal selecionada:** `Outros` (ou "App-creator content" / "Conteúdo criado no app" se disponível)
+
+> Se a Play Console pedir vídeo demonstrativo do uso da permissão: gravar tela do celular mostrando o fluxo de "Editar perfil → Selecionar foto → Galeria". 30 segundos é suficiente.
+
+---
+
+## 9.2 Apps governamentais
+
+Acesso: Play Console → Conteúdo do app → **Apps governamentais**.
+
+**Pergunta:** Seu app é desenvolvido por (ou em nome de) uma entidade governamental?
+
+**Resposta:** `Não`
+
+Justificativa: o TOCA - Aymoré é um aplicativo desenvolvido por um desenvolvedor independente para gestão de uma comunidade religiosa privada (terreiro). Não está associado a nenhuma entidade governamental federal, estadual ou municipal, e não presta serviços públicos.
 
 ---
 
@@ -167,7 +400,7 @@ Seção mais detalhada. Resumo das respostas:
 - ☑️ Fotos — opcional (foto de perfil, upload em avisos), conta de usuário e funcionalidades do app, criptografado em trânsito, usuário pode excluir
 
 **Arquivos e documentos:**
-- ☑️ Arquivos — funcionalidade do app (uploads de PDF/áudio nos materiais e avisos), criptografado em trânsito
+- ☑️ Arquivos — funcionalidade do app (uploads de PDF nos materiais e avisos), criptografado em trânsito
 
 **Atividade no app:**
 - ☑️ Interações no app — funcionalidades do app (progresso nos jogos, RSVPs, comentários), criptografado em trânsito
@@ -185,7 +418,20 @@ Seção mais detalhada. Resumo das respostas:
 
 ---
 
-## Checklist final antes de publicar
+## Checklist final antes de publicar em PRODUÇÃO
+
+**Crescimento → Presença na loja → Página principal da Play Store:**
+
+- [ ] Nome do app: `TOCA - Aymoré`
+- [ ] Descrição breve (~70-80 chars) preenchida
+- [ ] Descrição completa preenchida
+- [ ] Ícone 512×512 (`assets/icon.png` aceita)
+- [ ] Gráfico em destaque 1024×500 (feature graphic)
+- [ ] Mínimo 2 screenshots de celular (1080×1920 recomendado)
+- [ ] Categoria selecionada: Estilo de vida
+- [ ] Email de contato preenchido
+
+**Política e programas → Conteúdo do app:**
 
 - [ ] Política de Privacidade hospedada em URL pública e linkada
 - [ ] Termos de Uso hospedados (opcional, mas recomendado)
@@ -196,8 +442,15 @@ Seção mais detalhada. Resumo das respostas:
 - [ ] Público-alvo: 18+
 - [ ] App para família: Não se inscreveu
 - [ ] Notícias: Não
+- [ ] **Declaração de saúde: Não (seção 8.1)**
+- [ ] **Permissões — Fotos e vídeos declaradas (seção 9.1)**
 - [ ] Segurança de dados: questionário completo
-- [ ] Detalhes da loja (descrição curta + longa, ícone 512×512, screenshots de pelo menos 2 dispositivos): apenas se for produção; opcional para Internal Testing
+
+**Versão em Produção:**
+
+- [ ] AAB de produção uploadado (`eas submit --platform android --profile production`)
+- [ ] Notas de versão preenchidas (em pt-BR e idiomas adicionais se aplicável)
+- [ ] Revisar e enviar para análise
 
 ---
 
